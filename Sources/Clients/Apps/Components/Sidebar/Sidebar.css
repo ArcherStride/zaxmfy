@@ -1,0 +1,401 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+/* ===== 키프레임 애니메이션 ===== */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sparkle {
+    0% {
+        background-position: 0 0, 0 0;
+    }
+
+    50% {
+        background-position: 11px 11px, 0 0;
+    }
+
+    100% {
+        background-position: 22px 22px, 0 0;
+    }
+}
+
+/* ===== 아이콘 스타일 ===== */
+.sidebar-icon {
+    width: 27px;
+    height: 27px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* ===== 로딩 인디케이터 ===== */
+.chart-loading-indicator {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    border: 2px solid rgb(0 0 0 / 10%);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    border-top-color: #E9B84E;
+}
+
+/* 서브 버튼용 작은 로딩 인디케이터 */
+.symbol-button-container .chart-loading-indicator {
+    width: 16px;
+    height: 16px;
+    margin-left: 24px;
+    border-width: 1.5px;
+}
+
+/* ===== 심볼 로고 관련 ===== */
+.symbol-icon-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 12px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: rgb(10 10 10 / 30%);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+    transition: all 0.2s ease;
+}
+
+.symbol-icon-wrapper-active {
+    border: 1px solid rgb(233 184 78 / 80%);
+    box-shadow: 0 0 6px rgb(233 184 78 / 50%);
+}
+
+.symbol-icon-small {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    object-fit: cover;
+}
+
+/* ===== 텍스트 스타일 ===== */
+.symbol-text {
+    margin-top: 1px;
+    overflow: hidden;
+    font-family: Inter, Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: inherit;
+    letter-spacing: 0.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.symbol-text-limited {
+    max-width: 120px;
+}
+
+.button-text {
+    color: white;
+    font-size: 17px;
+}
+
+.sub-button-text {
+    margin-top: 1px;
+    overflow: hidden;
+    color: white;
+    font-family: Inter, Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: inherit;
+    letter-spacing: 0.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.expand-arrow {
+    margin-left: auto;
+}
+
+.expand-arrow-expanded {
+    color: #E9B84E;
+}
+
+.expand-arrow-collapsed {
+    color: white;
+}
+
+/* ===== 헤더 영역 ===== */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.sidebar-logo {
+    margin: 11px 5px 0 -12px;
+    color: white;
+    font-family: Inter, Pretendard, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 50px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgb(233 184 78 / 50%);
+}
+
+.icon-placeholder {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 11px;
+}
+
+/* ===== 내비게이션 영역 ===== */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.5rem;
+}
+
+.nav-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-nav-section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 사이드바 컨테이너 ===== */
+.sidebar-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    width: 18rem;
+    min-width: 18rem;
+    max-width: 18rem;
+    height: 100vh;
+    padding: 1rem;
+    overflow: hidden auto;
+    border-right: 2px solid rgb(233 184 78 / 30%);
+    background-image: radial-gradient(circle, rgb(233 184 78 / 15%) 1px, transparent 1px), linear-gradient(180deg, #0b0b0b 0%, #121212 100%);
+    background-size: 22px 22px, 100% 100%;
+    background-attachment: local, scroll;
+    box-shadow: 0 0 20px rgb(0 0 0 / 60%);
+    animation: sparkle 2s linear infinite;
+}
+
+.sidebar-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: 288px;
+    height: 100%;
+    padding-top: 1rem;
+}
+
+/* ===== 버튼 컨테이너 스타일 ===== */
+.main-button-container {
+    width: 200px;
+    margin-left: 20px;
+    overflow: visible;
+    border-radius: 8px;
+}
+
+.plot-expanded-button {
+    background-color: #121212;
+}
+
+.sub-button-container {
+    position: relative;
+    z-index: 20;
+    width: 190px;
+    margin-left: 0.5rem;
+    padding: 0;
+    overflow: visible;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    will-change: transform, box-shadow, background-color;
+}
+
+/* ===== 버튼 기본 스타일 ===== */
+.sidebar-button,
+.symbol-button {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid rgb(233 184 78 / 40%);
+    border-radius: 8px;
+    color: white;
+    font-family: Inter, Pretendard, sans-serif;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    outline: none;
+}
+
+/* 메인 버튼 스타일 */
+.sidebar-button {
+    width: 200px;
+    height: 48px;
+    background-color: rgb(17 17 17 / 100%);
+    font-weight: 400;
+    transition: all 0.25s ease;
+}
+
+/* 서브 버튼 스타일 */
+.symbol-button {
+    width: 100%;
+    height: 44px;
+    background-color: rgb(17 17 17 / 100%);
+    font-weight: 400;
+    transition: all 0.2s ease;
+}
+
+.plot-sub-icon {
+    flex: 0 0 27px;
+}
+
+.plot-sub-button .sub-button-text {
+    letter-spacing: 0;
+}
+
+/* 활성 버튼 스타일 */
+.sidebar-button.active,
+.symbol-button.active {
+    border-color: rgb(233 184 78 / 80%);
+    background-color: rgb(113 97 11);
+    box-shadow: 0 0 12px rgb(233 184 78 / 30%);
+    font-weight: 600;
+}
+
+/* 버튼 컨테이너 스타일 */
+.sidebar-button-container,
+.symbol-button-container {
+    position: relative;
+    z-index: 10;
+    overflow: visible;
+    transition: background-color 0.2s ease;
+    isolation: isolate;
+    outline: none;
+}
+
+/* 활성 탭 컨테이너 배경색 */
+.active-sidebar-button,
+.active-symbol-button {
+    border-radius: 8px;
+    background-color: #121212;
+}
+
+/* 활성 상태 강화 */
+.active-sidebar-button button,
+.active-symbol-button button {
+    border: 1px solid rgb(233 184 78 / 80%) !important;
+    box-shadow: 0 0 12px rgb(233 184 78 / 30%) !important;
+}
+
+/* 호버 효과 */
+.sidebar-button-container:hover button,
+.symbol-button-container:hover button {
+    border-color: rgb(233 184 78 / 80%) !important;
+    box-shadow: 0 0 9px rgb(233 184 78 / 50%) !important;
+}
+
+.symbol-button-container:hover {
+    z-index: 30;
+}
+
+.symbol-button-container:hover .symbol-icon-wrapper {
+    border-color: rgb(233 184 78 / 80%) !important;
+    box-shadow: 0 0 9px rgb(233 184 78 / 50%) !important;
+}
+
+.symbol-button-container:hover .symbol-icon-small {
+    filter: brightness(1.1);
+}
+
+/* 버튼 누름 효과 */
+.sidebar-button-container button:active,
+.symbol-button-container button:active {
+    background-color: rgb(52 46 14) !important;
+}
+
+.active-sidebar-button button:active,
+.active-symbol-button button:active {
+    background-color: rgb(76 67 20) !important;
+}
+
+/* ===== 서브 섹션 애니메이션 ===== */
+.sub-section-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    margin-left: 2rem;
+    padding: 0 4px;
+    overflow: visible;
+}
+
+.sub-section-item {
+    padding: 6px 0;
+}
+
+/* ===== 마지막 버튼 여백 ===== */
+.last-button {
+    margin-bottom: 50px;
+}
+
+/* ===== 차트 로딩 중 비활성화 스타일 ===== */
+.chart-loading-disabled {
+    pointer-events: none;
+    filter: brightness(0.7);
+}
+
+.chart-loading-disabled.active {
+    background-color: rgb(113 97 11 / 100%) !important;
+}
+
+.chart-loading-disabled:not(.active) {
+    background-color: rgb(17 17 17 / 100%) !important;
+}
+
+/* ===== Results가 없을 때 StrategyEditor만 표시 ===== */
+.sidebar-editor-only .main-button-container {
+    display: none;
+}
+
+/* 전략 에디터 컨테이너가 없을 때를 대비한 안전 폴백: 첫 번째 main-button-container는 보이게 함 */
+.sidebar-editor-only .main-button-container:first-of-type {
+    display: block;
+}
+
+.sidebar-editor-only .strategy-editor-container {
+    display: block;
+}
+
+.sidebar-editor-only .sub-section-container,
+.sidebar-editor-only .bottom-nav-section,
+.sidebar-editor-only .symbol-button-container,
+.sidebar-editor-only .last-button {
+    display: none !important;
+}
+
+.sidebar-editor-only .sidebar-button {
+    width: 100%;
+    margin-left: 0;
+}
+
+.sidebar-editor-only .sidebar-content {
+    padding-bottom: 1.5rem;
+}

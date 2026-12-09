@@ -1,0 +1,58 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+/* 경로 칸 안 '기본 경로로 초기화' 버튼 (찾아보기 버튼과 같은 28px 아이콘 버튼) */
+.strategy-editor-path-reset-button-container {
+    display: inline-flex;
+    flex: none;
+}
+
+.strategy-editor-path-reset-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bb-t3);
+    cursor: pointer;
+    outline: none;
+}
+
+.strategy-editor-path-reset-button:hover {
+    background: var(--bb-ghost-hover);
+    color: var(--bb-t1);
+}
+
+.strategy-editor-path-reset-button:active {
+    background: var(--bb-ghost-press);
+    color: var(--bb-t1);
+}
+
+.strategy-editor-path-reset-button:focus-visible {
+    outline: 2px solid var(--bb-focus);
+    outline-offset: 1px;
+}
+
+/* 누르면 한 바퀴 회전 (기존 600ms 유지) */
+@keyframes rotate-path-reset {
+    0% {
+        transform: rotate(70deg);
+    }
+
+    100% {
+        transform: rotate(450deg);
+    }
+}
+
+.strategy-editor-path-reset-button svg {
+    display: block;
+    transform: rotate(90deg);
+}
+
+.strategy-editor-path-reset-button.rotating svg {
+    animation: rotate-path-reset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+

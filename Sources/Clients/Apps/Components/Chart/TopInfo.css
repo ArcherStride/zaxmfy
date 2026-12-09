@@ -1,0 +1,123 @@
+/* 차트 좌상단 정보: 심볼 · 십자선 위치 봉의 OHLC · 지표 값
+   이름은 흐리게(t3), 값은 고정폭 숫자 · 봉/시리즈 색. 차트 위에 떠 있으므로 상호작용 없음 */
+.top-info {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--bb-t1);
+    font-family: var(--bb-font);
+    line-height: 18px;
+    pointer-events: none;
+}
+
+.top-info-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+}
+
+.symbol-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.symbol-icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.symbol-text {
+    color: var(--bb-t1);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.price-data {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 12px;
+}
+
+.price-group {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.price-label {
+    color: var(--bb-t3);
+}
+
+.price-value,
+.ti-chg,
+.ti-ind-value {
+    font-family: var(--bb-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.ti-chg {
+    margin-left: -6px;
+}
+
+/* 지표 값 (메인 페인 · 추가 페인 공통) */
+.indicator-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.ti-ind {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.ti-ind-name {
+    color: var(--bb-t3);
+}
+
+.pane-info {
+    position: absolute;
+    left: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    color: var(--bb-t1);
+    font-family: var(--bb-font);
+    font-size: 12px;
+    line-height: 18px;
+    pointer-events: none;
+}
+
+/* 심볼 선택 드롭다운: 정보칸은 클릭을 통과시키지만 심볼 자리만 누를 수 있음
+   (차트 위에 얹으므로 줄 높이를 로고 크기에 맞춤) */
+.ti-sym {
+    position: relative;
+    top: 1px; /* 옆 OHLC 글자(줄 높이 18px)와 대문자 중앙을 맞춤 (줄 높이는 그대로) */
+    pointer-events: auto;
+}
+
+.ti-sym .bb-sym-trigger {
+    height: 24px;
+}
+
+.ti-sym .bb-sym-trigger .logo {
+    width: 22px;
+    height: 22px;
+}

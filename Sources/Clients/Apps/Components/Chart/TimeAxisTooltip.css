@@ -1,0 +1,7 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+/* 모양은 앱 공용 축 값 표시(.bb-axis-tip)를 따름 */
+.time-axis-tooltip {
+    position: absolute;
+    z-index: 1200;
+    display: none;
+}
